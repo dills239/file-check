@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap');
+body { margin: 0; font-family: 'Comfortaa', cursive; background: #fdfdfd; color: #333; }
+header { background: #000; padding: 0.5rem 1rem; }
+nav { display: flex; align-items: center; max-width: 960px; margin: 0 auto; }
+nav .logo img { height: 40px; }
+nav .menu { margin-left: auto; }
+nav .menu a { color: #FFF; text-decoration: none; margin: 0 0.75rem; font-weight: 700; display: inline-block; transition: transform 0.2s ease; }
+nav .menu a:nth-child(1):hover, nav .menu a:nth-child(2):hover, nav .menu a:nth-child(3):hover { transform: scale(1.1); }
+nav .menu a:hover, nav .menu a.active { text-decoration: underline; }
+main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+section { margin-bottom: 3rem; opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+section.visible { opacity: 1; transform: translateY(0); }
+footer { text-align: center; padding: 1rem; background: #000; color: #FFF; font-size: 0.9rem; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+#home h1 { animation: fadeInUp 1s ease-out forwards; opacity: 0; }
+#home p { animation: fadeInUp 1s ease-out 0.3s forwards; opacity: 0; }
+
+/* --- Animation & Layout Upgrades --- */
+
+/* Nav pop-up hover for ALL links */
+nav .menu a {
+  position: relative;
+  transition: transform 180ms ease, text-shadow 180ms ease;
+  will-change: transform;
+}
+nav .menu a:hover {
+  transform: translateY(-2px) scale(1.04);
+  text-shadow: 0 4px 16px rgba(255,255,255,0.15);
+}
+
+/* Title initial state handled in JS */
+
+/* Cards & reveal */
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.2rem 1.4rem;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  transform: translateY(12px);
+  opacity: 0;
+  transition: transform 600ms ease, opacity 600ms ease;
+}
+.reveal.in, .reveal-up.in, .card.in {
+  transform: none;
+  opacity: 1;
+}
+.reveal-up { transform: translateY(22px); }
+.delay-1 { transition-delay: 100ms; }
+.delay-2 { transition-delay: 200ms; }
+.delay-3 { transition-delay: 300ms; }
+
+/* Grid helpers */
+.container { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+.section { padding: 3rem 0; }
+.grid.one { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.grid.two { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+
+.title { font-size: clamp(1.6rem, 2.5vw, 2.4rem); font-weight: 700; letter-spacing: 0.4px; }
+
+/* Accordion */
+.accordion details {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.8rem;
+  background: rgba(255,255,255,0.02);
+}
+.accordion summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion details[open] { background: rgba(255,255,255,0.04); }
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  .grid.two { grid-template-columns: 1fr; }
+  nav .menu { gap: 0.6rem; }
+}
+@media (max-width: 768px) {
+  .container { padding: 0.8rem; }
+  .title { font-size: clamp(1.4rem, 3.2vw, 2rem); }
+  nav .menu a { padding: 0.4rem 0.5rem; }
+}
+@media (max-width: 480px) {
+  .section { padding: 2rem 0; }
+  .card { padding: 1rem; border-radius: 14px; }
+}
+
+
+/* Nav hover enlarge */
+nav .menu a {
+  transition: transform 250ms ease, text-shadow 180ms ease;
+}
+nav .menu a:hover {
+  transform: scale(1.08);
+}
+
+/* Card slide-in animation */
+.card {
+  transform: translateY(40px);
+  opacity: 0;
+  transition: transform 600ms ease, opacity 600ms ease;
+}
+.card.slide-in {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+
+/* Brand (logo/text) */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+nav .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+}
+nav .brand img {
+  height: 28px;
+  width: auto;
+  border-radius: 6px;
+}
+nav .menu {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav .menu a {
+  position: relative;
+  display: inline-block;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  transition: transform 180ms ease, text-shadow 180ms ease, background 180ms ease;
+  will-change: transform;
+}
+nav .menu a:hover {
+  transform: translateY(-2px) scale(1.07);
+  background: rgba(255,255,255,0.06);
+  text-shadow: 0 4px 16px rgba(255,255,255,0.15);
+}
+
+/* Cards initial position: from under header (downwards) */
+.card { transform: translateY(32px); }
+
+/* Responsive brand/menu stacking */
+@media (max-width: 640px) {
+  nav { flex-wrap: wrap; }
+  nav .menu { width: 100%; justify-content: space-between; }
+  nav .brand { order: -1; width: 100%; }
+}
+
+/* Larger header/nav */
+nav {
+  padding: 0.8rem 1rem;
+}
+nav .brand img {
+  height: 38px;
+}
+nav .menu a {
+  font-size: 1.05rem;
+}
+
+
+/* Header sizing & proportions */
+nav {
+  padding: 0.6rem 1rem;
+}
+nav .brand img {
+  height: 36px;
+}
+nav .menu a {
+  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+}
+@media (max-width: 640px) {
+  nav .brand img { height: 30px; }
+  nav .menu a { font-size: 0.95rem; padding: 0.45rem 0.6rem; }
+}
